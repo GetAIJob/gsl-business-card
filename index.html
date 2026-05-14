@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowthSite Lab — Premium Web Development & SaaS Interface Design Studio</title>
+  <meta name="description" content="GrowthSite Lab builds high-performance, visually refined websites, SaaS interfaces, and AI product UIs for modern businesses. Research-first. Conversion-focused. Brugge, Belgium." />
+  <meta name="keywords" content="web development studio, SaaS interface design, premium websites, Next.js, React, Tailwind CSS, conversion-focused websites, Belgium, Brugge" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://risesitelab.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://risesitelab.com/" />
+  <meta property="og:title" content="GrowthSite Lab — Premium Web Development & SaaS Interface Design Studio" />
+  <meta property="og:description" content="Premium web development studio in Brugge, Belgium. High-performance websites, SaaS interfaces, and AI product UIs. Research-first, approval-driven builds." />
+  <meta property="og:image" content="https://risesitelab.com/images/og/home.png" />
+  <meta property="og:site_name" content="GrowthSite Lab" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GrowthSite Lab — Premium Websites & SaaS Interfaces" />
+  <meta name="twitter:description" content="Premium web development studio in Brugge, Belgium. High-performance websites, SaaS interfaces, and AI product UIs." />
+  <meta name="twitter:image" content="https://risesitelab.com/images/og/home.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://risesitelab.com/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "GrowthSite Lab",
+    "description": "Premium web development studio specializing in high-performance websites, SaaS interface design, and AI product UIs.",
+    "url": "https://risesitelab.com/",
+    "logo": "https://risesitelab.com/favicon.svg",
+    "image": "https://risesitelab.com/images/og/home.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brugge",
+      "addressCountry": "BE"
+    },
+    "contactPoint": [
+      { "@type": "ContactPoint", "contactType": "customer service", "email": "sergiu.manole2@gmail.com" },
+      { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+32471725086" }
+    ],
+    "foundingDate": "2025",
+    "areaServed": ["BE", "US", "GB", "EU"],
+    "sameAs": ["https://risesitelab.com/"]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment: #F7F3EC;
+      --parchment-dark: #EDE7DA;
+      --emerald: #1E6B47;
+      --emerald-dark: #165438;
+      --emerald-light: #2A8A5C;
+      --brass: #C9A97A;
+      --brass-dark: #B08A4C;
+      --ink: #0C0F0D;
+      --ink-60: rgba(12,15,13,0.6);
+      --ink-40: rgba(12,15,13,0.4);
+      --ink-20: rgba(12,15,13,0.2);
+      --ink-10: rgba(12,15,13,0.1);
+      --sand: #E5D9C0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(247,243,236,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem; font-weight: 500;
+      color: var(--ink); text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo span { color: var(--emerald); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--ink-60);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+    .nav-cta {
+      background: var(--emerald); color: #fff !important;
+      padding: 0.5rem 1.25rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--emerald-dark) !important; color: #fff !important; }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    .hero {
+      padding: 9rem 2rem 6rem;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--emerald);
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--emerald); }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--emerald); }
+    .hero p {
+      font-size: 1.1rem; color: var(--ink-60); font-weight: 300;
+      max-width: 480px; margin-bottom: 2.5rem; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--emerald); color: #fff;
+      padding: 0.875rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 0.875rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: 0.9rem;
+      border: 1.5px solid var(--ink-20);
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-mockup-wrap {
+      position: relative; width: 100%; max-width: 520px;
+      perspective: 1200px;
+    }
+    .hero-mockup {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(12,15,13,0.15), 0 0 0 1px var(--sand);
+      transform: rotateY(-8deg) rotateX(4deg);
+      transition: transform 0.5s ease;
+    }
+    .hero-mockup:hover { transform: rotateY(0deg) rotateX(0deg); }
+    .hero-mockup img { width: 100%; display: block; }
+    .hero-mockup-badge {
+      position: absolute; bottom: -1rem; left: -1rem;
+      background: #fff; border: 1px solid var(--sand);
+      border-radius: 12px; padding: 0.75rem 1.25rem;
+      box-shadow: 0 8px 24px rgba(12,15,13,0.1);
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.8rem; font-weight: 500;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+
+    /* ─── STATS ────────────────────────────────────── */
+    .stats-bar {
+      background: var(--ink); color: #fff;
+      padding: 2rem;
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center;
+    }
+    .stat-value {
+      font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 300;
+      color: var(--brass);
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.25rem; }
+
+    /* ─── SECTION SHARED ────────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--emerald); margin-bottom: 1.5rem;
+    }
+    .section-tag::before { content: ''; width: 2rem; height: 1px; background: var(--emerald); }
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--emerald); }
+    .section-lead {
+      font-size: 1.05rem; color: var(--ink-60); font-weight: 300; max-width: 640px;
+      line-height: 1.7; margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT / MISSION ────────────────────────────── */
+    .about { background: var(--parchment); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 2rem; }
+    .pillar {
+      padding: 1.75rem; border-radius: 12px;
+      background: #fff; border: 1px solid var(--sand);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .pillar:hover { box-shadow: 0 12px 32px rgba(12,15,13,0.08); transform: translateY(-2px); }
+    .pillar-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: var(--emerald); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .pillar-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.5; }
+    .pillar h3 {
+      font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .pillar p { font-size: 0.9rem; color: var(--ink-60); line-height: 1.6; }
+
+    /* ─── SERVICES ───────────────────────────────────── */
+    .services { background: var(--ink); color: #fff; }
+    .services .section-tag { color: var(--brass); }
+    .services .section-tag::before { background: var(--brass); }
+    .services h2 { color: #fff; }
+    .services .section-lead { color: rgba(255,255,255,0.5); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .service-card {
+      padding: 2rem; border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(201,169,122,0.4);
+      transform: translateY(-3px);
+    }
+    .service-num {
+      font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 300;
+      color: rgba(201,169,122,0.25); margin-bottom: 1rem; line-height: 1;
+    }
+    .service-card h3 {
+      font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 400;
+      color: #fff; margin-bottom: 0.75rem;
+    }
+    .service-card p { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1.25rem; font-size: 0.8rem; font-weight: 500;
+      color: var(--brass); text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 0.65rem; }
+
+    /* ─── PORTFOLIO ──────────────────────────────────── */
+    .portfolio { background: var(--parchment-dark); }
+    .portfolio-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem;
+    }
+    .portfolio-card {
+      border-radius: 14px; overflow: hidden;
+      background: #fff; border: 1px solid var(--sand);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.25s, border-color 0.25s;
+      will-change: transform;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .portfolio-card:hover {
+      box-shadow: 0 24px 60px rgba(12,15,13,0.12);
+      border-color: var(--brass);
+    }
+    .card-img {
+      width: 100%; aspect-ratio: 16/10; overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .portfolio-card:hover .card-img img { transform: scale(1.04); }
+    .card-tag {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      background: rgba(12,15,13,0.75); backdrop-filter: blur(8px);
+      color: #fff; font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.3rem 0.65rem; border-radius: 4px;
+    }
+    .card-tag.saas { background: rgba(30,107,71,0.85); }
+    .card-tag.creative { background: rgba(176,138,76,0.85); }
+    .card-tag.client { background: rgba(60,60,80,0.8); }
+    .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .card-body h3 {
+      font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 400;
+      margin-bottom: 0.4rem; color: var(--ink);
+    }
+    .card-body p { font-size: 0.82rem; color: var(--ink-60); line-height: 1.55; margin-bottom: 0.9rem; }
+    .card-arrow {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--emerald);
+      text-decoration: none;
+    }
+    .portfolio-card:hover .card-arrow { gap: 0.6rem; }
+
+    /* ─── PROCESS ────────────────────────────────────── */
+    .process { background: #fff; }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .step {
+      position: relative; padding: 2rem 1.5rem;
+      border-radius: 12px; border: 1px solid var(--sand);
+      background: var(--parchment);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(12,15,13,0.08); }
+    .step-num {
+      font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 300;
+      color: var(--brass); opacity: 0.4; line-height: 1; margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .step p { font-size: 0.85rem; color: var(--ink-60); line-height: 1.55; }
+    .step-connector {
+      position: absolute; top: 50%; right: -0.9rem;
+      width: 1.8rem; height: 1px; background: var(--sand); z-index: 1;
+    }
+    .step:last-child .step-connector { display: none; }
+
+    /* ─── INDUSTRIES ─────────────────────────────────── */
+    .industries { background: var(--parchment); }
+    .industries-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+    }
+    .industry-card {
+      padding: 1.5rem; border-radius: 12px;
+      background: #fff; border: 1px solid var(--sand);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .industry-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .industry-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .industry-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .industry-card p { font-size: 0.8rem; color: var(--ink-60); line-height: 1.55; }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact { background: var(--ink); color: #fff; }
+    .contact .section-tag { color: var(--brass); }
+    .contact .section-tag::before { background: var(--brass); }
+    .contact h2 { color: #fff; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start;
+    }
+    .contact-intro {
+      font-size: 1.05rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .contact-channels { display: flex; flex-direction: column; gap: 1rem; }
+    .channel {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem; border-radius: 12px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      text-decoration: none; color: #fff;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .channel:hover { background: rgba(255,255,255,0.09); border-color: rgba(201,169,122,0.5); transform: translateX(4px); }
+    .channel-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .channel-icon svg { width: 22px; height: 22px; }
+    .channel-icon.email { background: rgba(30,107,71,0.3); }
+    .channel-icon.whatsapp { background: rgba(37,211,102,0.15); }
+    .channel-icon.telegram { background: rgba(0,136,204,0.2); }
+    .channel-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: 0.15rem; }
+    .channel-value { font-size: 0.95rem; font-weight: 500; }
+    .contact-cta-box {
+      padding: 2.5rem; border-radius: 16px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .contact-cta-box h3 {
+      font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 300;
+      color: #fff; margin-bottom: 1rem;
+    }
+    .contact-cta-box p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 2rem; }
+    .contact-cta-box .btn-primary { width: 100%; justify-content: center; margin-bottom: 0.75rem; }
+    .contact-cta-box .btn-outline {
+      display: block; width: 100%; text-align: center;
+      padding: 0.875rem 2rem; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-cta-box .btn-outline:hover { border-color: var(--brass); color: var(--brass); }
+    .contact-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 1rem; }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 2rem; color: rgba(255,255,255,0.35);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    footer a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; font-size: 0.82rem; }
+    footer a:hover { color: var(--brass); }
+    .footer-brand {
+      font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 400;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-brand span { color: var(--brass); }
+    .footer-copy { font-size: 0.78rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    /* ─── TRUST STRIP ────────────────────────────────── */
+    .trust-strip {
+      background: #fff; border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand);
+      padding: 1.25rem 2rem; overflow: hidden;
+    }
+    .trust-label {
+      text-align: center; font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-40); margin-bottom: 1rem;
+    }
+    .trust-scroll { display: flex; gap: 3rem; animation: scroll-left 20s linear infinite; white-space: nowrap; }
+    .trust-scroll span { font-weight: 500; color: var(--ink-40); font-size: 0.85rem; }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(3, 1fr); }
+      .step-connector { display: none; }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding: 7rem 1.25rem 4rem; }
+      .hero-visual { order: -1; }
+      .hero-mockup { transform: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      section { padding: 4rem 1.25rem; }
+      h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://risesitelab.com/" class="nav-logo">GrowthSite <span>Lab</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="https://risesitelab.com/#contact" class="nav-cta">Order Website →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div style="background: var(--parchment);">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Established 2025 · Brugge, Belgium</p>
+        <h1>Custom Websites Built to <em>Grow</em> Your Business</h1>
+        <p>No templates. No guessing. We research your customers, design the plan, and confirm it with you — line by line — before a pixel is built.</p>
+        <div class="hero-actions">
+          <a href="https://risesitelab.com/#contact" class="btn-primary">Order Website →</a>
+          <a href="https://risesitelab.com/#portfolio" class="btn-secondary">View Portfolio</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-mockup-wrap">
+          <div class="hero-mockup">
+            <img src="https://risesitelab.com/images/portfolio/signalflow.webp" alt="SignalFlow SaaS dashboard — GrowthSite Lab flagship project" width="520" height="325" loading="eager" />
+          </div>
+          <div class="hero-mockup-badge">
+            <div class="badge-dot"></div>
+            <span>Live in production · 10+ sites shipped</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <p class="trust-label">Trusted by businesses in 4 countries</p>
+    <div class="trust-scroll">
+      <span>Gallo Beauty</span><span>Green 73</span><span>Napoli Ink</span><span>Lovely Nails</span>
+      <span>Cabiria Tattoo</span><span>Lea Maquillage</span><span>Studio Confidence</span><span>Ongles & Beauté</span>
+      <span>SignalFlow</span><span>Lumen SaaS</span>
+      <!-- duplicate for seamless loop -->
+      <span>Gallo Beauty</span><span>Green 73</span><span>Napoli Ink</span><span>Lovely Nails</span>
+      <span>Cabiria Tattoo</span><span>Lea Maquillage</span><span>Studio Confidence</span><span>Ongles & Beauté</span>
+      <span>SignalFlow</span><span>Lumen SaaS</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div><div class="stat-value">10+</div><div class="stat-label">Sites Shipped</div></div>
+      <div><div class="stat-value">4</div><div class="stat-label">Countries Served</div></div>
+      <div><div class="stat-value">48h</div><div class="stat-label">Typical Delivery</div></div>
+      <div><div class="stat-value">100%</div><div class="stat-label">Approval-First</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT / MISSION -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <p class="section-tag">Why GrowthSite Lab</p>
+          <h2>A product-grade team — not a <em>template factory</em></h2>
+          <p class="section-lead">GrowthSite Lab is a premium web development studio in Brugge, Belgium. We build high-performance, visually refined websites and SaaS interfaces for modern businesses. Every project starts with customer research and ends with your sign-off — line by line.</p>
+          <a href="https://risesitelab.com/" class="btn-primary">Learn More →</a>
+        </div>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Custom, Every Time</h3>
+            <p>No themes, no page-builders. Every site built from a research-first blueprint specific to your business and customers.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+            </div>
+            <h3>You Approve Every Step</h3>
+            <p>Site plan, copy, design, build — you sign off at each phase. Nothing ships without your green-light. No surprises.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Built to Convert</h3>
+            <p>Every decision optimized for the one thing that matters: your customer booking, calling, or paying.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <p class="section-tag">What We Build</p>
+      <h2 style="color:#fff;">Conversion-Focused Websites & <em style="color:var(--brass);">SaaS Interfaces</em></h2>
+      <p class="section-lead">Six service lines — from premium local business sites to enterprise-grade SaaS product UIs.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Premium Web Development</h3>
+          <p>Custom, research-first websites built with Next.js 15, React 19, and Tailwind CSS v4. No themes. No page builders. Every element purpose-built for your business. LCP &lt; 2.5s on every build.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>SaaS Interface Design</h3>
+          <p>Investor-ready SaaS interfaces, product dashboards, onboarding flows, and marketing landing pages. Premium visual execution and scalable frontend infrastructure for AI-native products.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Website Redesign Services</h3>
+          <p>Transform your outdated website into a high-performance, conversion-focused marketing site. We audit, plan, and execute a modern frontend migration — without disrupting your current site.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Website Audit & Optimization</h3>
+          <p>Comprehensive technical SEO audit, UX evaluation, Core Web Vitals assessment, and conversion rate analysis. A prioritized action plan with specific, implementable fixes.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3>AI Product UI Design</h3>
+          <p>Product interfaces for AI-native applications, LLM-powered tools, and intelligent dashboards. Intuitive, trustworthy, visually compelling — built to win enterprise users.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-num">06</div>
+          <h3>Conversion Marketing Sites</h3>
+          <p>Lead-generation websites and brand marketing sites engineered for conversion. Clear primary CTAs, trust signals, fast load times under 3 seconds, and mobile-first design.</p>
+          <a href="https://risesitelab.com/#contact" class="service-link">Get started →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio" id="portfolio">
+    <div class="section-inner">
+      <div class="portfolio-header">
+        <div>
+          <p class="section-tag">Selected Work</p>
+          <h2>Nine projects we'd <em>show a skeptic</em></h2>
+        </div>
+        <a href="https://risesitelab.com/#portfolio" class="btn-primary">View Full Portfolio →</a>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid">
+
+        <a class="portfolio-card" href="https://signalflow.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/signalflow.webp" alt="SignalFlow — AI-native decision intelligence workspace" width="480" height="300" loading="lazy" />
+            <span class="card-tag saas">SaaS Product</span>
+          </div>
+          <div class="card-body">
+            <h3>SignalFlow</h3>
+            <p>AI-native decision intelligence workspace — Next.js 15 + shadcn/ui. Auth, dashboard, command palette, AI routing, pricing, onboarding. Live in production.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://helios.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/helios.webp" alt="HELIOS — high-key glass prism 3D creative homepage" width="480" height="300" loading="lazy" />
+            <span class="card-tag creative">3D Flagship</span>
+          </div>
+          <div class="card-body">
+            <h3>HELIOS</h3>
+            <p>High-key ivory creative homepage with dispersing glass prism React Three Fiber hero. Six-beam spectrum light, editorial editorial palette.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://premium-dashboard.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/premium-dashboard.webp" alt="Premium Dashboard — config-driven analytics engine" width="480" height="300" loading="lazy" />
+            <span class="card-tag saas">SaaS Product</span>
+          </div>
+          <div class="card-body">
+            <h3>Premium Dashboard</h3>
+            <p>Config-driven analytics engine — 4 modes, 7 chart types, Recharts. Dark luxury SaaS interface with enterprise-grade visual execution.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://aether.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/aether.webp" alt="ÆTHER — warm refractive crystal R3F homepage" width="480" height="300" loading="lazy" />
+            <span class="card-tag creative">3D Flagship</span>
+          </div>
+          <div class="card-body">
+            <h3>ÆTHER</h3>
+            <p>Warm editorial React Three Fiber homepage — refractive crystal geometry, amber editorial palette, procedural caustics lighting.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://nocturne.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/nocturne.webp" alt="NOCTURNE — cool ultraviolet cinematic R3F homepage" width="480" height="300" loading="lazy" />
+            <span class="card-tag creative">3D Flagship</span>
+          </div>
+          <div class="card-body">
+            <h3>NOCTURNE</h3>
+            <p>Cool ultraviolet cinematic — iridescent torus knot, torch-cursor reveal, dark luxury editorial. React Three Fiber + custom GLSL shaders.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://lumen.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/lumen.webp" alt="Lumen — premium dark SaaS showcase" width="480" height="300" loading="lazy" />
+            <span class="card-tag saas">SaaS Product</span>
+          </div>
+          <div class="card-body">
+            <h3>Lumen</h3>
+            <p>Premium dark SaaS showcase — Astro 5 + Tailwind v4 + Framer Motion. Enterprise-grade interface design for AI analytics platforms.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://premium-3d.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/premium3d.webp" alt="Premium 3D Gallery — Dark Tech Cyber-Luxury R3F showcase" width="480" height="300" loading="lazy" />
+            <span class="card-tag creative">3D Flagship</span>
+          </div>
+          <div class="card-body">
+            <h3>Premium 3D Gallery</h3>
+            <p>Dark Tech / Cyber-Luxury showcase — React Three Fiber, GSAP, bento grid. Interactive 3D product showcase with custom particle systems.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://green-73.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/green-73.webp" alt="Green 73 — 100% plant-based Mediterranean restaurant site" width="480" height="300" loading="lazy" />
+            <span class="card-tag client">Client Site</span>
+          </div>
+          <div class="card-body">
+            <h3>Green 73</h3>
+            <p>100% plant-based Mediterranean restaurant in Brugge — multilingual React site with 3D hero canvas, menu modal, and reservation flows.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+        <a class="portfolio-card" href="https://gallo-beauty.risesitelab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-img">
+            <img src="https://risesitelab.com/images/portfolio/gallo-beauty.webp" alt="Gallo Beauty — luxury hair salon est. 1976 Palermo" width="480" height="300" loading="lazy" />
+            <span class="card-tag client">Client Site</span>
+          </div>
+          <div class="card-body">
+            <h3>Gallo Beauty</h3>
+            <p>Luxury hair salon est. 1976, Palermo — React + R3F + SilkWave hero. Editorial photography direction, full booking integration.</p>
+            <span class="card-arrow">View Live →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="section-inner">
+      <p class="section-tag">How We Work</p>
+      <h2>Five steps. You <em>approve every one</em>.</h2>
+      <p class="section-lead">No surprises, no scope creep. A clear, collaborative process from discovery to launch — with your sign-off at every phase.</p>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Research</h3>
+          <p>50% of the work. Customers, competitors, conversion patterns specific to your market.</p>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Plan + Copy</h3>
+          <p>Structure, sitemap, copy draft — you approve before design starts.</p>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Design</h3>
+          <p>High-fidelity visuals in the agreed direction. You approve before we build.</p>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Build</h3>
+          <p>Pixel-accurate. Performance-tested. Mobile-first. LCP &lt; 2.5s, CLS &lt; 0.1.</p>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <h3>Launch</h3>
+          <p>DNS, analytics, training. We stay on call for 30 days post-launch.</p>
+          <div class="step-connector"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries" id="industries">
+    <div class="section-inner">
+      <p class="section-tag">Industries</p>
+      <h2>Premium sites for <em>high-intent niches</em></h2>
+      <p class="section-lead">From AI SaaS platforms to local service businesses — every project gets the same research-first, approval-driven treatment.</p>
+      <div class="industries-grid">
+        <div class="industry-card"><div class="industry-icon">⚡</div><h3>SaaS & AI Companies</h3><p>Investor-ready product interfaces, onboarding flows, and marketing landing pages. Scalable frontend infrastructure for growth.</p></div>
+        <div class="industry-card"><div class="industry-icon">🏥</div><h3>Medical Clinics & Medspas</h3><p>Trust-building, mobile-first healthcare websites with clear service pages and appointment-booking funnels. Compliant design.</p></div>
+        <div class="industry-card"><div class="industry-icon">⚖️</div><h3>Lawyers & Law Firms</h3><p>Authoritative, conversion-focused legal websites with strong local search visibility and clear consultation paths.</p></div>
+        <div class="industry-card"><div class="industry-icon">🏠</div><h3>Real Estate Agencies</h3><p>Luxury property showcases and listing-search experiences with premium visual execution and strong local SEO.</p></div>
+        <div class="industry-card"><div class="industry-icon">✂️</div><h3>Salons & Beauty Studios</h3><p>Conversion-focused sites for hair salons, nail studios, PMU artists, and luxury spas. Gallery, booking, and trust signals.</p></div>
+        <div class="industry-card"><div class="industry-icon">🍽️</div><h3>Restaurants & Cafes</h3><p>Fast, appetizing, mobile-first restaurant sites with menus, location info, and reservation flows built to capture local search.</p></div>
+        <div class="industry-card"><div class="industry-icon">📈</div><h3>Digital Marketers & SEO</h3><p>Lead-generation landing pages with fast load times, mobile-first design, and conversion-optimized CTAs. Core Web Vitals ready.</p></div>
+        <div class="industry-card"><div class="industry-icon">🎓</div><h3>Educators & Course Creators</h3><p>High-converting course landing pages and coaching sites. Persuasive copy, clean design, and enrollment-focused funnels.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <p class="section-tag">Talk to Us</p>
+          <h2 style="color:#fff;">Let's build <em style="color:var(--brass);">the site</em>.</h2>
+          <p class="contact-intro">Tell us a bit about the project and we'll reply within 24h with next steps and availability. No spam. No auto-sequences. Real replies from Sergiu.</p>
+          <div class="contact-channels">
+            <a href="mailto:sergiu.manole2@gmail.com" class="channel">
+              <div class="channel-icon email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2A8A5C" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">Email</div>
+                <div class="channel-value">sergiu.manole2@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/32471725086" class="channel" target="_blank" rel="noopener noreferrer">
+              <div class="channel-icon whatsapp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">WhatsApp</div>
+                <div class="channel-value">+32 471 72 50 86</div>
+              </div>
+            </a>
+            <a href="https://t.me/JOBSTOEARN" class="channel" target="_blank" rel="noopener noreferrer">
+              <div class="channel-icon telegram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0088cc" stroke-width="1.5"><path d="M21.2 5.4L17.4 20a.8.8 0 01-1.3.3l-4.1-3.2-2 1.9a.5.5 0 01-.8-.2L7.4 14 2.8 12.3c-.9-.3-.9-1.6 0-1.9L20 4.6a.8.8 0 011.2.8z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">Telegram</div>
+                <div class="channel-value">@JOBSTOEARN</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-cta-box">
+          <h3>Ready to grow your business?</h3>
+          <p>From concept to live in 48 hours. Research-first, approval-driven. Every pixel built for conversion.</p>
+          <a href="https://risesitelab.com/#contact" class="btn-primary">Order Your Website →</a>
+          <a href="https://risesitelab.com/#portfolio" class="btn-outline">Browse Portfolio</a>
+          <p class="contact-note">Delivered within 48h. Based in Brugge, Belgium — serving clients globally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">GrowthSite <span>Lab</span></div>
+      <p class="footer-copy">© 2025 GrowthSite Lab · Brugge, Belgium · <a href="https://risesitelab.com/">risesitelab.com</a></p>
+      <div class="footer-links">
+        <a href="https://risesitelab.com/#portfolio">Portfolio</a>
+        <a href="https://risesitelab.com/#contact">Contact</a>
+        <a href="mailto:sergiu.manole2@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D TILT EFFECT -->
+  <script>
+    (function(){
+      var cards = document.querySelectorAll('.portfolio-card');
+      cards.forEach(function(card){
+        card.addEventListener('mousemove', function(e){
+          var rect = card.getBoundingClientRect();
+          var x = ((e.clientX - rect.left) / rect.width  - 0.5) * 18;
+          var y = ((e.clientY - rect.top)  / rect.height - 0.5) * -18;
+          card.style.transform = 'perspective(900px) rotateX('+y+'deg) rotateY('+x+'deg) translateZ(6px)';
+          card.style.boxShadow = '0 32px 70px rgba(12,15,13,0.14)';
+        });
+        card.addEventListener('mouseleave', function(){
+          card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+          card.style.boxShadow = '';
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
